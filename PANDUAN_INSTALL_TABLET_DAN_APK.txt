@@ -1,0 +1,199 @@
+======================================================================
+  DBenS EXAM PRO v8.5 — PANDUAN DEPLOY, INSTALL TABLET (PWA) & APK
+======================================================================
+
+PEMBARUAN UTAMA VERSI 8.5 (UI/UX & OPTIMASI PERFORMA PWA TABLET):
+1. Optimasi Struktur Berkas Utama (PWA Lebih Ringan & Cepat):
+   - Berkas utama index.html kini dipecah rapi dengan memisahkan gaya ke
+     styles.css dan logika aplikasi ke app.js, sehingga ukuran index.html
+     menyusut drastis dari ~950 KB menjadi ~290 KB.
+   - Service Worker (sw.js) diperbarui ke cache 'dbens-exam-pro-v8.5'
+     dengan dukungan caching offline untuk ./styles.css dan ./app.js.
+   - Fitur Ekspor HTML Mandiri (exportStandaloneHTML) otomatis menyisipkan
+     kembali styles.css & app.js ke dalam satu file tunggal saat diunduh.
+
+2. Penyederhanaan Halaman Pemantauan (Live Monitoring) dengan Accordion:
+   - Panel Ruang Tunggu, Panel Broadcast Pengumuman, dan Podium Juara Live
+     kini menggunakan panel lipat (collapsible accordion) secara bawaan
+     agar guru dapat langsung melihat tabel aktivitas siswa tanpa harus
+     menggulir layar terlalu jauh di tablet.
+   - Ringkasan jumlah peserta dan tombol cepat (Mulai Serentak, Konfeti)
+     tetap tampil di header panel, sementara preferensi buka-tutup panel
+     tersimpan otomatis di browser.
+
+3. Validasi Bertahap 2-Langkah pada Formulir Masuk Siswa:
+   - Langkah 1: Siswa memasukkan dan memverifikasi Nomor Unik (NIS / Kode
+     Peserta) terlebih dahulu. Sistem langsung mengecek Whitelist peserta
+     resmi dan Kunci 1 Perangkat sebelum membuka kolom biodata lainnya.
+   - Jika Nomor Unik ada pada Whitelist, Nama Lengkap dan Kelas otomatis
+     terisi. Kesalahan identitas langsung terdeteksi sejak awal.
+   - Langkah 2: Kolom biodata terbuka rapi; kolom Token Ujian dan Kamera
+     Kehadiran tetap hanya tampil jika diaktifkan oleh guru.
+
+4. Penyempurnaan Bilah Aksesibilitas Ukuran Huruf Siswa:
+   - Menambahkan indikator skala aktif (90%, 100%, 115%, 130%) di samping
+     tombol A− / A / A+ beserta status aktif/batas minimum-maksimum.
+   - Skala huruf kini konsisten mencakup teks soal, pilihan jawaban, kotak
+     isian/esai, umpan balik langsung per soal, serta pembahasan hasil.
+
+5. Auto-TinyURL Otomatis di Seluruh Titik Berbagi (Tanpa Mencantumkan GitHub):
+   - Seluruh hyperlink aktif (Monitoring, Tab Bagikan Link, Kartu Multi-Kelompok,
+     Kartu Bank Soal), tombol Salin Link, QR Code, Mode Proyektor, Kartu Akses
+     Cetak, serta pesan otomatis WhatsApp kini otomatis dipendekkan lewat TinyURL
+     begitu aplikasi berjalan di domain publik (GitHub Pages / Netlify / Vercel).
+   - Hasil pemendekan disimpan di cache browser (localStorage) agar tampil instan
+     tanpa jeda dan tanpa membebani layanan TinyURL.
+   - Tersedia tombol sakelar "Otomatis perpendek semua link lewat TinyURL" di
+     menu Bagikan Link jika sewaktu-waktu ingin kembali menampilkan domain asli.
+
+8. Perbaikan Bug Stabilitas, Penilaian, Anti-Cheating Tablet & PWA (v8.5.4):
+   - Penilaian Ketat Menjodohkan & Benar/Salah Multi-Pernyataan: Mencegah jawaban
+     kosong/null dihitung sebagai indeks 0 (Benar/Pasangan pertama).
+   - Kelulusan KKM Akurat pada Mode Poin Mentah (raw_points): Status lulus KKM
+     kini selalu dihitung dari persentase capaian (0–100%), bukan membandingkan
+     poin mentah langsung terhadap KKM.
+   - Anti-Cheating Lebih Akurat di Tablet: Mencegah pelanggaran palsu saat muncul
+     dialog konfirmasi kumpul ujian, saat keyboard virtual terbuka di soal Isian/
+     Esai, maupun saat layar tablet diputar (portrait ↔ landscape).
+   - Konsistensi Gamifikasi & Timer Ujian: Streak/kombo kini aktif juga untuk soal
+     Benar/Salah Multi-Pernyataan dan PGK (setelah jumlah opsi sesuai tercentang),
+     timer dijaga agar tidak bernilai negatif, dan progress bar aman dari error DOM.
+   - Perbaikan Caching Service Worker (sw.js): Respons error (404/500) tidak lagi
+     tersimpan ke cache, dan pemendek tautan TinyURL dilewatkan langsung ke jaringan.
+
+7. Peningkatan Pengenalan PGK & Benar/Salah saat Unggah Soal (v8.5.3):
+   - AI Extractor & Smart Local Parser kini otomatis mengenali soal Pilihan Ganda
+     Kompleks (PGK) — baik dari instruksi ("pilih lebih dari satu", "tanda centang"),
+     lebih dari satu opsi cetak tebal (**), maupun kunci majemuk (A, C) — serta soal
+     Benar/Salah Tunggal maupun Multi-Pernyataan (tabel Pernyataan | Benar | Salah
+     atau kunci B, S, B).
+   - Mempertahankan Kalimat Opsi saat Mengubah Tipe ke Benar/Salah: Saat memilih
+     tipe Benar/Salah di Pratinjau Impor maupun Editor Soal, seluruh kalimat opsi
+     sebelumnya tidak dihapus melainkan otomatis dikonversi menjadi daftar pernyataan
+     Benar/Salah (dan dapat dikembalikan utuh bila tipe diubah lagi ke PG/PGK).
+
+6. Penyempurnaan Bank Soal & Cetak PDF Ruang Arsip (v8.5.2):
+   - Tata Letak List Folder Bank Soal Rapi: Perpustakaan Bank Soal tampil sebagai
+     daftar folder ringkas. Tautan pendek (Auto-TinyURL), tombol Salin Link, QR Code,
+     dan WhatsApp baru muncul saat Anda mengklik "🎯 Jadikan Bahan Ujian" (atau
+     tombol "🔗 Lihat Link & QR" pada folder aktif).
+   - Checklist Soal -> Buat Bank Soal Baru: Setiap butir soal kini dilengkapi kotak
+     centang (bisa memilih soal lintas folder), tombol Pilih Semua Tampil, serta
+     tombol "📁 Buat Bank Soal Baru" dengan pilihan Salin Soal atau Pindahkan Soal.
+   - Cetak / Unduh PDF Folder Arsip: Folder arsip paket soal selesai kini mendukung
+     format laporan PDF A4 siap cetak (lengkap statistik nilai, tabel peserta,
+     ringkasan soal, dan kolom tanda tangan) selain Excel (.xlsx) dan CSV.
+
+CATATAN UPDATE DARI v8.4 KE v8.5:
+- Setelah mengunggah seluruh isi folder v8.5 ke GitHub Pages / Netlify /
+  Vercel / Hosting Anda, lakukan Hard Refresh (Ctrl+Shift+R) atau tutup &
+  buka ulang aplikasi PWA di tablet agar Service Worker v8.5 langsung aktif.
+
+----------------------------------------------------------------------
+
+PEMBARUAN UTAMA VERSI 8.4:
+1. Wajib Nomor Unik Peserta (NIS / Kode Peserta) — 1 Nomor = 1 Perangkat:
+   - Saat siswa membuka link ujian dan memilih "Mulai Ujian Baru", siswa
+     wajib memasukkan Nomor Unik (NIS / Kode Peserta) bersama Nama Lengkap,
+     Kelas, dan No. Absen.
+   - Begitu siswa pertama kali masuk, Nomor Unik langsung dikunci ke token
+     perangkat (tersimpan di LocalStorage + cadangan IndexedDB) serta
+     melekat pada Nama Lengkap dan Kelas, lalu disinkronkan real-time ke
+     Auto Cloud MQTT & Firebase Firestore.
+   - Jika siswa atau orang lain membuka link ujian yang sama dari HP/Tablet
+     berbeda lalu memasukkan Nomor Unik yang sama, akses langsung DITOLAK
+     dengan informasi identitas pemilik Nomor Unik tersebut.
+   - Jika di perangkat yang sama siswa mencoba mengganti Nama atau Kelas
+     dengan Nomor Unik yang sama, sistem juga menolak untuk menjaga
+     konsistensi identitas.
+   - Tab "Lanjutkan Ujian" kini mendukung pencarian menggunakan Nomor Unik
+     (NIS) maupun Kode Sesi (DB-XXXX).
+
+2. Whitelist Daftar Peserta Resmi (Opsional di Tab Pengaturan):
+   - Guru dapat mengaktifkan opsi Whitelist dan menempel daftar peserta
+     (1 baris per siswa: NOMOR_UNIK saja, atau NOMOR_UNIK, Nama, Kelas).
+   - Hanya Nomor Unik terdaftar (dan cocok Nama/Kelas jika diisi) yang
+     diizinkan masuk.
+
+3. Reset HP Aman & Pembersihan Otomatis:
+   - Tombol "Reset HP" di Dashboard Monitoring melepas ikatan perangkat
+     di Cloud sekaligus menghentikan sinkronisasi perangkat lama agar tidak
+     saling timpa, sehingga siswa dapat langsung melanjutkan di perangkat baru.
+   - Nomor Unik tampil di Monitoring, pencarian, Watermark anti-foto layar,
+     Ruang Arsip, serta seluruh ekspor (CSV, Excel .xlsx, dan PDF).
+   - Perbaikan bug minor v8.3 pada ekspor CSV Ruang Arsip.
+
+----------------------------------------------------------------------
+PEMBARUAN UTAMA VERSI 8.3:
+1. Pengaturan Bank Soal Sebelum Disubmit / Diujikan:
+   a. Kesempatan Mengerjakan (maxAttempts):
+      - Pilihan: 1x (Standar), 2x, 3x, 5x, atau Tanpa Batas (Unlimited).
+      - Tersedia di panel Pratinjau Impor sebelum simpan ke Bank Soal,
+        Modal Buat/Edit Folder Bank Soal, Modal Bagikan/Ujikan Bank Soal,
+        serta Tab Pengaturan global.
+      - Sistem otomatis melacak jumlah percobaan siswa per paket soal.
+        Jika kesempatan habis, akses dikunci otomatis; jika masih tersisa,
+        siswa dapat mengulang lewat tombol "Kerjakan Kesempatan Berikutnya".
+   b. Mode Lihat Jawaban Siswa (answerRevealMode):
+      - Pilihan:
+        * Setelah Seluruh Soal Selesai (di layar hasil akhir)
+        * Setiap Selesai 1 Soal (kunci & pembahasan langsung muncul tepat
+          setelah siswa menjawab/mengunci 1 soal, dan soal langsung terkunci
+          agar tidak dapat diubah setelah kunci terbuka)
+        * Tidak Boleh Melihat Jawaban (kunci & pembahasan disembunyikan)
+
+2. Ruang Khusus Folder Arsip Paket Soal Selesai (Tab "Ruang Arsip Paket"):
+   - Menu khusus di sidebar kiri (Grup Hasil -> Ruang Arsip Paket) dan
+     tombol cepat "Arsipkan Paket Selesai" di Live Monitoring maupun di
+     tiap kartu Bank Soal.
+   - Setiap paket yang selesai dikerjakan disimpan sebagai Folder Arsip
+     lengkap (snapshot soal, aturan kesempatan/mode jawab, tanggal, tag,
+     catatan, serta seluruh daftar nilai peserta).
+   - Pencarian & Sortir lengkap:
+     * Cari berdasarkan nama folder, kode ruang, bank soal, tag, catatan.
+     * Sort by: Tanggal (Terbaru/Terlama), Nama Folder (A-Z / Z-A),
+       Jumlah Peserta (Terbanyak/Tersedikit), Rata-Rata Nilai
+       (Tertinggi/Terendah), dan Jumlah Soal.
+     * Tampilan List Folder & Grid Kartu.
+     * Aksi lengkap di dalam arsip: Unduh Excel (.xlsx), Unduh CSV,
+       Edit Info/Catatan, Pulihkan Soal ke Bank Soal, Backup/Impor JSON.
+
+----------------------------------------------------------------------
+FITUR INTI YANG TETAP TERSEDIA (v8.0 - v8.2):
+- Live Monitoring Real-Time Ganda (Auto-Cloud MQTT + Firebase Bridge +
+  BroadcastChannel), Penomoran #1 per Bank Soal, Mode Pisah & Gabung
+  Bank Soal, 6 Tema Aplikasi (Navy, Indigo, Emerald, Ocean, Violet,
+  Dark Pro), Link Pendek (#u=...) + TinyURL & QR Proyektor, Timer Khusus
+  Per Soal, PIN PBKDF2 SHA-256, Device Session Lock, Watermark Diagonal,
+  Multi-Tipe Soal (PG, PGK, BS, Menjodohkan, Isian, Esai), Audio/Listening,
+  Koreksi Esai AI, Analisis Daya Pembeda (D), Ekspor e-Rapor, & Gamifikasi.
+
+----------------------------------------------------------------------
+CARA DEPLOY CEPAT (NETLIFY / GITHUB PAGES / VERCEL):
+1. Ekstrak file ZIP ini sehingga folder berisi index.html, manifest.json,
+   sw.js, _headers, _redirects, dan ikon PWA.
+2. Netlify Drop: Tarik seluruh folder ke https://app.netlify.com/drop
+3. GitHub Pages: Upload seluruh isi folder ke root repositori lalu
+   aktifkan Settings -> Pages -> Deploy from main branch.
+4. Setelah update dari v8.2 ke v8.3, lakukan Hard Refresh (Ctrl+Shift+R)
+   agar Service Worker dbens-exam-pro-v8.3 aktif menggantikan cache lama.
+======================================================================
+
+======================================================================
+CATATAN PEMBARUAN v9.1.9 (PERBAIKAN KUNCI PERANGKAT HANTU / GHOST LOCK)
+======================================================================
+1. Verifikasi Kunci Hantu Real-Time (AutoCloud MQTT + Firebase):
+   - Jika perangkat siswa terkunci di layar Kode Unik padahal belum pernah
+     tercatat di Portal Guru (misalnya karena ter-refresh mendadak saat login),
+     sistem kini otomatis menghubungi Portal Guru untuk memverifikasi keberadaan
+     sesi dan langsung melepas kunci perangkat bila tidak terdaftar.
+2. Stempel Reset Ruangan (lockEpoch) & Masa Kedaluwarsa Kunci (12 Jam):
+   - Tombol "Reset Sesi", "Reset Semua Sesi Folder", dan "Hapus Peserta" kini
+     ikut membersihkan kunci perangkat di sisi siswa secara otomatis.
+   - Sisa kunci lama yang berusia > 12 jam atau dari folder ujian berbeda tidak
+     lagi mengunci siswa saat membuka link ujian baru.
+3. Tombol Pemulihan & PIN Reset HP Darurat:
+   - Pada layar login terkunci kini tersedia tombol "Cek Ulang ke Portal Guru"
+     dan "Buka Kunci Darurat" (menggunakan PIN Reset HP di Toolbar Monitoring
+     Guru atau Token Ujian Aktif) untuk membuka kunci seketika bahkan saat offline.
+

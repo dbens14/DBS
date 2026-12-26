@@ -1,0 +1,66 @@
+{
+  "id": "./index.html",
+  "name": "DBenS Exam Pro - Sistem Ujian Online",
+  "short_name": "DBenS Exam Pro",
+  "description": "DBenS Exam Pro v9.3.0 — Sistem Ujian Online & Anti-Cheating untuk Tablet & Web: Penilaian Akurat Multi-Tipe (PG, PGK, Benar/Salah, Menjodohkan, Isian, Esai), Anti-Cheating Stabil untuk Rotasi & Keyboard Tablet, AI Extractor Otomatis, Folder Bank Soal & Arsip PDF, serta PWA Offline Andal.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B1120",
+  "theme_color": "#0B1120",
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./screenshot-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Dashboard Monitoring Ujian Real-Time, Analisis Butir Soal & Bank Soal DBenS Exam Pro"
+    },
+    {
+      "src": "./screenshot-narrow.png",
+      "sizes": "720x1280",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Portal Ujian Siswa Anti-Cheating, Gambar Soal & Pembahasan DBenS Exam Pro"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Panel Guru",
+      "short_name": "Guru",
+      "description": "Buka Dashboard Monitoring, Analisis & Bank Soal Guru",
+      "url": "./index.html"
+    },
+    {
+      "name": "Portal Ujian Siswa",
+      "short_name": "Ujian",
+      "description": "Masuk ke Portal Ujian DBenS Exam Pro",
+      "url": "./#u=DBENS-2026"
+    }
+  ]
+}

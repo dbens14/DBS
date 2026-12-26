@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // DBenS Exam Pro v9.1.9 — Ubah ke tanggal setelah seluruh sesi ujian selesai (UTC; WIB = UTC+7)
+    function isExamActive() {
+      return request.time < timestamp.date(2027, 12, 31);
+    }
+
+    // Validasi format Kode Ruang kustom secara aman (huruf kapital, angka, tanda hubung/garis bawah, 3-41 karakter)
+    function isValidRoom(roomId) {
+      return roomId is string && roomId.matches('^[A-Z0-9][A-Z0-9_-]{2,40}$');
+    }
+
+    match /rooms/{roomId} {
+      allow read: if isExamActive() && isValidRoom(roomId);
+      allow create, update: if isExamActive()
+        && isValidRoom(roomId)
+        && request.resource.data.keys().hasAny(['settings', 'questions', 'lastBroadcast']);
+      allow delete: if false;
+
+      match /sessions/{sessionId} {
+        allow read: if isExamActive() && isValidRoom(roomId);
+        allow create, update: if isExamActive()
+          && isValidRoom(roomId)
+          && request.resource.data.id == sessionId
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.name.size() <= 120;
+        // Blokir hard-delete dari browser (guru memakai soft-delete status:'deleted' + deviceResetAt agar aman)
+        allow delete: if false;
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

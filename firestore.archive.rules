@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Mode Arsip Pasca-Ujian: tutup total akses baca/tulis dari browser publik.
+    // Guru tetap bisa melihat dan mengelola data langsung di Firebase Console.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
